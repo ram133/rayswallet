@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rays Wallet</title>
+<meta name="theme-color" content="#FFD700" />
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; padding: 2em; background: #fffbe6; color: #333; }
+h1 { color: #ffaa00; }
+button { padding: 1em; margin: 0.5em 0; font-size: 1em; background: #ffaa00; border: none; color: white; border-radius: 8px; width: 100%; cursor: pointer; }
+input { padding: 0.8em; margin: 0.4em 0; width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; }
+#address, #balance { font-weight: bold; word-break: break-all; margin-bottom: 1em; }
+</style>
+</head>
+<body>
+<h1>🔆 Rays Wallet</h1>
+<p>Connected Wallet:</p>
+<div id="address">Not connected</div>
+<p>RAYS Balance:</p>
+<div id="balance">--</div>
+
+<button onclick="connectWallet()">Connect Wallet</button>
+<button onclick="getBalance()">Check Balance</button>
+
+<p>Send RAYS:</p>
+<input type="text" id="to" placeholder="Recipient address" />
+<input type="number" id="amount" placeholder="Amount" />
+<button onclick="sendRays()">Send</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+<script>
+const raysAddress = "REPLACE_WITH_DEPLOYED_CONTRACT";
+const abi = [
+"function balanceOf(address) view returns (uint256)",
+"function transfer(address to, uint256 amount) returns (bool)"
+];
+let provider, signer, contract;
+
+async function connectWallet() {
+if (!window.ethereum) return alert("Web3 provider not detected.");
+provider = new ethers.BrowserProvider(window.ethereum);
+signer = await provider.getSigner();
+const userAddress = await signer.getAddress();
+document.getElementById("address").textContent = userAddress;
+contract = new ethers.Contract(raysAddress, abi, signer);
+await getBalance();
+}
+
+async function getBalance() {
+if (!contract) return;
+const user = await signer.getAddress();
+const bal = await contract.balanceOf(user);
+document.getElementById("balance").textContent = ethers.formatUnits(bal, 18) + " RAYS";
+}
+
+async function sendRays() {
+if (!contract) return alert("Connect wallet first.");
+const to = document.getElementById("to").value;
+const amountVal = document.getElementById("amount").value;
+if (!to || !amountVal) return alert("Check input fields.");
+try {
+const parsedAmount = ethers.parseUnits(amountVal, 18);
+const tx = await contract.transfer(to, parsedAmount);
+await tx.wait();
+alert("Sent!");
+await getBalance();
+} catch (err) {
+alert("Transaction failed: " + err.message);
+}
+}
+</script>
+</body>
+</html>
