@@ -1,147 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rays Wallet</title>
-<meta name="theme-color" content="#FFD700" />
-<style>
-  body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; padding: 2em; background: #fffbe6; color: #333; max-width: 500px; margin: 0 auto; }
-  h1 { color: #ffaa00; text-align: center; }
-  button { padding: 1em; margin: 0.5em 0; font-size: 1em; background: #ffaa00; border: none; color: white; border-radius: 8px; width: 100%; cursor: pointer; font-weight: bold; }
-  button:hover { background: #e69900; }
-  input { padding: 0.8em; margin: 0.4em 0; width: 100%; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; font-size: 1em; }
-  #address, #balance { font-weight: bold; word-break: break-all; margin-bottom: 1em; background: #fff; padding: 0.5em; border-radius: 5px; border: 1px solid #eee; }
-  .card { background: #fff; padding: 1.5em; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-top: 1em; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rays Wallet — Simple, clean crypto wallet experience</title>
+  <meta name="theme-color" content="#0a0a0b" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#0a0a0b;--card:#161618;--border:#27272a;--text:#fafafa;--muted:#a1a1aa;--accent:#fbbf24;--font:'Inter',system-ui,sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6}
+    .container{max-width:720px;margin:0 auto;padding:0 1.4rem}
+    nav{padding:1rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+    .logo{font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--text)}.logo span{color:var(--accent)}
+    .btn{display:inline-flex;padding:.55rem 1.15rem;border-radius:999px;font-weight:600;font-size:.875rem;text-decoration:none}
+    .btn-primary{background:var(--accent);color:#0a0a0b}.btn-ghost{border:1px solid var(--border);color:var(--text)}
+    .hero{padding:4.5rem 0 3rem;text-align:center}
+    .badge{display:inline-block;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.3);color:var(--accent);font-size:.75rem;font-weight:600;padding:.3rem .8rem;border-radius:999px;margin-bottom:1.2rem}
+    h1{font-size:clamp(2.1rem,5vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-bottom:1rem}
+    .hero p{color:var(--muted);font-size:1.1rem;max-width:480px;margin:0 auto 2rem}
+    .cta{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+    section{padding:3rem 0}h2{font-size:1.5rem;font-weight:800;margin-bottom:.8rem}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem}.card h3{font-size:1rem;margin-bottom:.3rem}.card p{color:var(--muted);font-size:.9rem}
+    footer{border-top:1px solid var(--border);padding:2rem 0;text-align:center;color:var(--muted);font-size:.85rem}footer a{color:var(--accent);text-decoration:none}
+  </style>
 </head>
 <body>
-  <h1>🔆 Rays Wallet</h1>
-
-  <div class="card">
-    <p>Connected Wallet:</p>
-    <div id="address">Not connected</div>
-    <p>RAYS Balance:</p>
-    <div id="balance">--</div>
-
-    <button id="connectBtn" onclick="connectWallet()">Connect Wallet</button>
-    <button id="refreshBtn" onclick="getBalance()" style="display:none;">Check Balance</button>
+  <div class="container">
+    <nav>
+      <a href="./" class="logo">Rays Wallet <span>·</span></a>
+      <a href="https://github.com/ram133/rayswallet" class="btn btn-ghost" target="_blank">GitHub</a>
+    </nav>
+    <header class="hero">
+      <div class="badge">Wallet · Explorer · Clean UI</div>
+      <h1>Crypto without<br>the clutter.</h1>
+      <p>A clean wallet and explorer experience. Simple balances, clear transactions, no noise.</p>
+      <div class="cta">
+        <a href="https://github.com/ram133/rayswallet" class="btn btn-primary" target="_blank">Open Rays Wallet →</a>
+      </div>
+    </header>
+    <section>
+      <h2>Focus</h2>
+      <div class="grid">
+        <div class="card"><h3>Clarity</h3><p>Balances and history that are easy to read.</p></div>
+        <div class="card"><h3>Speed</h3><p>Lightweight interface, no bloat.</p></div>
+        <div class="card"><h3>Local feel</h3><p>Designed to feel private and direct.</p></div>
+        <div class="card"><h3>Extensible</h3><p>Ready for more chains and features.</p></div>
+      </div>
+    </section>
+    <section style="text-align:center;padding-bottom:3rem">
+      <a href="https://github.com/ram133/rayswallet" class="btn btn-primary" target="_blank">View on GitHub →</a>
+    </section>
+    <footer>
+      <p>Rays Wallet · Built with <a href="https://x.ai">Grok</a></p>
+    </footer>
   </div>
-
-  <div class="card">
-    <p>Send RAYS:</p>
-    <input type="text" id="to" placeholder="Recipient address (0x...)" />
-    <input type="text" id="amount" placeholder="Amount (e.g. 1.5)" />
-    <button onclick="sendRays()">Send</button>
-  </div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
-<script>
-const raysAddress = "REPLACE_WITH_DEPLOYED_CONTRACT";
-const abi = [
-  "function balanceOf(address) view returns (uint256)",
-  "function transfer(address to, uint256 amount) returns (bool)",
-  "function decimals() view returns (uint8)"
-];
-
-let provider, signer, contract, userAddress;
-let tokenDecimals = 18;
-
-async function connectWallet() {
-  if (!window.ethereum) return alert("Web3 provider not detected. Please install MetaMask or use a Web3 browser.");
-  
-  try {
-    provider = new ethers.BrowserProvider(window.ethereum);
-    signer = await provider.getSigner();
-    userAddress = await signer.getAddress();
-    
-    document.getElementById("address").textContent = userAddress;
-    document.getElementById("connectBtn").textContent = "Wallet Connected";
-    document.getElementById("refreshBtn").style.display = "block";
-
-    if (raysAddress !== "REPLACE_WITH_DEPLOYED_CONTRACT" && ethers.isAddress(raysAddress)) {
-      contract = new ethers.Contract(raysAddress, abi, signer);
-      try {
-        tokenDecimals = await contract.decimals();
-      } catch (e) {
-        tokenDecimals = 18;
-      }
-      await getBalance();
-    } else {
-      alert("Please update raysAddress with your deployed contract address in index.html.");
-    }
-  } catch (err) {
-    alert("Connection failed: " + err.message);
-  }
-}
-
-async function getBalance() {
-  if (!contract || !userAddress) return alert("Connect wallet first or set contract address.");
-  try {
-    const bal = await contract.balanceOf(userAddress);
-    document.getElementById("balance").textContent = ethers.formatUnits(bal, tokenDecimals) + " RAYS";
-  } catch (err) {
-    alert("Failed to fetch balance: " + err.message);
-  }
-}
-
-async function sendRays() {
-  if (!contract || !userAddress) return alert("Connect wallet first.");
-  
-  const to = document.getElementById("to").value.trim();
-  const amountVal = document.getElementById("amount").value.trim();
-  
-  if (!ethers.isAddress(to)) return alert("Invalid recipient address.");
-  if (!amountVal || isNaN(amountVal) || Number(amountVal) <= 0) return alert("Enter a valid positive amount.");
-  
-  try {
-    const parsedAmount = ethers.parseUnits(amountVal, tokenDecimals);
-    const tx = await contract.transfer(to, parsedAmount);
-    alert("Transaction submitted: " + tx.hash);
-    await tx.wait();
-    alert("Transfer complete!");
-    await getBalance();
-  } catch (err) {
-    alert("Transaction failed: " + (err.reason || err.message));
-  }
-}
-</script>
-</body>
-</html>];
-let provider, signer, contract;
-
-async function connectWallet() {
-if (!window.ethereum) return alert("Web3 provider not detected.");
-provider = new ethers.BrowserProvider(window.ethereum);
-signer = await provider.getSigner();
-const userAddress = await signer.getAddress();
-document.getElementById("address").textContent = userAddress;
-contract = new ethers.Contract(raysAddress, abi, signer);
-await getBalance();
-}
-
-async function getBalance() {
-if (!contract) return;
-const user = await signer.getAddress();
-const bal = await contract.balanceOf(user);
-document.getElementById("balance").textContent = ethers.formatUnits(bal, 18) + " RAYS";
-}
-
-async function sendRays() {
-if (!contract) return alert("Connect wallet first.");
-const to = document.getElementById("to").value;
-const amountVal = document.getElementById("amount").value;
-if (!to || !amountVal) return alert("Check input fields.");
-try {
-const parsedAmount = ethers.parseUnits(amountVal, 18);
-const tx = await contract.transfer(to, parsedAmount);
-await tx.wait();
-alert("Sent!");
-await getBalance();
-} catch (err) {
-alert("Transaction failed: " + err.message);
-}
-}
-</script>
 </body>
 </html>
